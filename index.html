@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Master Tax Matrix · UCB Investment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#E8252C;--char:#231F20;--grey:#939598;--tg:#606060;
+--bg:light-dark(#FFFFFF,#141213);--panel:light-dark(#F5F4F4,#1C191A);--card:light-dark(#FFFFFF,#221F20);
+--ink:light-dark(#231F20,#F1EFEF);--mute:light-dark(#5F5B5C,#ABA7A8);--line:light-dark(#E4E2E2,#363233);--hl:light-dark(#FDEEEE,#2E1E20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+h1,h2{margin:0;font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(30px,3.8vw,44px)}
+p{margin:0}ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:8px}
+
+/* letterhead */
+.top{background:#fff;color:var(--char);border-bottom:3px solid var(--red);padding:14px max(5vw,16px);display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.top .logo{height:52px;width:auto;display:block}
+.top .vr{width:1px;height:46px;background:#231F20}
+.top .award{height:58px;width:auto;display:block}
+.top .meta{margin-left:auto;text-align:right;font-size:14px;color:#5F5B5C;line-height:1.4}
+.top .meta b{display:block;color:var(--char);font-size:16px;font-weight:700}
+
+/* title */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 40px;align-items:end;margin-bottom:22px}
+.kick{font-weight:700;color:var(--red);font-size:15px;margin-bottom:8px}
+.head>p{color:var(--mute);font-size:15.5px;max-width:62ch}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.rate{border:1px solid var(--line);border-top:3px solid var(--char);border-radius:12px;padding:12px 16px;background:var(--card)}
+.rate small{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.rate b{display:block;font-family:"Barlow Semi Condensed",sans-serif;font-size:26px;line-height:1.15}
+.rate span{display:block;font-size:13.5px;color:var(--mute)}
+
+/* controls */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.srch{flex:1 1 300px;display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 13px;min-height:48px}
+.srch:focus-within{border-color:var(--ink)}
+.srch input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;outline:0;min-height:44px}
+.hlg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--mute);font-weight:600}
+.hlg button{min-height:44px;padding:6px 13px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14.5px}
+.hlg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.cats{display:flex;gap:7px;padding-bottom:2px;margin-bottom:14px}
+.cats button{flex:none;min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14.5px;white-space:nowrap}
+.cats button[aria-pressed=true]{background:var(--char);border-color:var(--char);color:#fff}
+:root[data-theme=dark] .cats button[aria-pressed=true]{background:#fff;color:var(--char)}
+
+/* table */
+.tw{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:clip}
+table{width:100%;border-collapse:collapse;font-size:14.5px;table-layout:fixed}td,th{overflow-wrap:anywhere}
+th{position:sticky;top:0;z-index:2;background:var(--char);color:#fff;text-align:left;padding:13px 12px;font-size:14px;font-weight:700;vertical-align:bottom}
+th.h{cursor:pointer}
+:root[data-theme=dark] th{background:#2E2A2B}
+td{padding:12px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:not(.g):not(.det):hover td{background:light-dark(#FAFAFA,#262223)}
+td .m{display:block;color:var(--mute);font-size:13.5px}
+td b{font-weight:700}
+td .fin{color:var(--red);font-weight:700}
+td.na{color:var(--mute)}
+.rowbtn{display:flex;gap:8px;align-items:flex-start;text-align:left;line-height:1.3;width:100%}
+.rowbtn .pn{display:block;font-weight:700}
+.rowbtn .in{display:block;color:var(--mute)}
+.rowbtn svg{flex:none;margin-top:2px;color:var(--grey);transition:transform .15s}
+.rowbtn[aria-expanded=true] svg{transform:rotate(90deg);color:var(--red)}
+.rowbtn:hover .pn{color:var(--red)}
+tr.g td{background:var(--panel);font-weight:700;font-size:13.5px;padding:8px 12px;letter-spacing:.01em}
+tr.det td{background:var(--panel);border-top:0;padding:2px 12px 14px 40px}
+.det li{position:relative;padding-left:15px;font-size:14.5px;margin-top:5px;max-width:110ch}
+.det li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--red)}
+.sec{white-space:nowrap;color:var(--mute)}
+body[data-sel=ind] td.c-ind,body[data-sel=co] td.c-co,body[data-sel=fu] td.c-fu{background:var(--hl)!important}
+body[data-sel=ind] th.c-ind,body[data-sel=co] th.c-co,body[data-sel=fu] th.c-fu{background:var(--red)}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+
+/* footer */
+footer{background:var(--tg);color:#EDEDED;font-size:14.5px;margin-top:clamp(24px,3.5vw,48px)}
+footer .wrap{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:16px 32px;align-items:center}
+footer img{width:100px;height:100px;display:block;border-radius:10px}
+footer b{color:#fff;font-size:16px}
+footer .ct{text-align:right;line-height:1.7}
+footer .ct a{color:#fff;text-decoration:none;font-weight:600}
+
+@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:84px minmax(0,1fr)}footer img{width:84px;height:84px}footer .ct{grid-column:1/-1;text-align:left}}
+@media(max-width:720px){.top .award,.top .vr{display:none}.top .meta{margin-left:0;text-align:left;width:100%}.rates{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top .logo{height:40px}.hlg{width:100%}
+table{font-size:13.5px;table-layout:auto}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.6em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}.stack tr.g,.stack tr.det{padding:0}.stack tr.g td,.stack td.first{padding-inline-start:12px}.stack tr.det td{padding:4px 12px 12px 12px}.stack td.first::before{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.tools,.cats{display:none}.top{padding:8px 0}.band{padding:12px 0}th{position:static}body{font-size:12px}footer{background:none;color:#333}footer b,footer .ct a{color:#000}.tw{border-color:#ccc}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-sel="ind">
+
+<header class="top">
+  <img class="logo" src="logo.png" alt="UCB Investment Limited" width="609" height="144">
+  <span class="vr" aria-hidden="true"></span>
+  <img class="award" src="award.png" alt="Globally recognised: Best Investment Bank" width="235" height="200">
+  <p class="meta"><b>Investment Income Tax Matrix</b>As at 1 December 2026 · Income Tax Act 2023, Finance Act 2026</p>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick">TaxCompass · UCB Investment Limited</p><h1>The master matrix</h1></div>
+      <p>Each cell shows the tax deducted at source and the rate the income finally bears. "15% at source, creditable → slab rate" means 15% is deducted and the income is finally taxed at the holder's own rate, with any gap settled in the return. "Final" means the deduction settles the tax. Tap an instrument for notes.</p>
+    </div>
+
+    <div class="rates" aria-label="Holder's own tax rates">
+      <div class="rate"><small>Individual</small><b>Slab 0% to 30%</b><span>Tax-free up to Tk 4 lakh (general taxpayer)</span></div>
+      <div class="rate"><small>Company</small><b>27.5%</b><span>Most companies; 25% if all transactions go through banks</span></div>
+      <div class="rate"><small>Approved PF / GF</small><b>15%</b><span>Concessional fund rate (SRO 333/2023)</span></div>
+    </div>
+
+    <div class="tools">
+      <label class="srch"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search: dividend, T-bond, Sukuk, s.106…" aria-label="Search the matrix" autocomplete="off"></label>
+      <div class="hlg" id="hlg" role="group" aria-label="Highlight a holder column"></div>
+    </div>
+    <div class="cats scroll" id="cats" role="group" aria-label="Category"></div>
+    <div class="tw"><table class="stack" id="tbl"></table></div>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <img src="tick.jpg" alt="UCB Investment: Years of Excellence" width="480" height="480">
+    <p><b>UCB Investment Limited</b><br>Investment Income Tax Matrix, as at 1 December 2026. For internal reference; not tax advice.</p>
+    <p class="ct"><a href="mailto:portfolio@ucbil.com.bd">portfolio@ucbil.com.bd</a><br><a href="tel:+8801324111100">01324111100</a></p>
+  </div>
+</footer>
+
+<script>
+{
+const H=[{k:'ind',l:'Individual'},{k:'co',l:'Company'},{k:'fu',l:'Approved PF / GF'}];
+const CAT={dep:'Deposits',gov:'Government securities',debt:'Bonds & debt',eq:'Listed & unlisted shares',mf:'Mutual funds',pf:'PF & gratuity'};
+const BEAR={fin:'final',slab:'slab rate',corp:'corporate rate',fund:'15%'};
+const NA={v:'—',t:'na'};
+const DEP={ind:{s:'10%',sx:'15% without PSR',t:'cr',b:'slab'},co:{s:'20%',t:'cr',b:'corp'},fu:{s:'10%',t:'cr',b:'fund'}};
+const GS={ind:{s:'15%',t:'cr',b:'slab'},co:{s:'15%',t:'cr',b:'corp'},fu:{s:'15%',t:'cr',b:'fund'}};
+const D=[
+ {id:'fd',cat:'dep',p:'Bank FD / term deposit',i:'Interest',sec:'s.102',...DEP,notes:['Deducted when interest is credited or paid, whichever comes first: on accrual, not on withdrawal.','A TIN is not enough. Without proof of return submission the rate is 15%.','Approved PF / GF: 10% is deducted and the final tax is 15%, so the 5% balance is paid with the return.','Not eligible for the s.78 investment rebate.']},
+ {id:'mtdr',cat:'dep',p:'Shariah deposit / MTDR (Mudaraba)',i:'Profit share',sec:'s.102',...DEP,notes:['Mudaraba profit counts as interest under s.2(88), so the FD rates apply.',"On UCBIL's Shariah deposit (85:15 split) the tax applies to the client's 85% share as credited.",'Approved PF / GF: 10% is deducted and the final tax is 15%.','No s.78 rebate. A government Sukuk of similar tenor carries it.']},
+ {id:'sanch',cat:'gov',p:'Sanchayapatra',i:'Profit',sec:'s.105',ind:{s:'10%',t:'cr',b:'slab'},co:{v:'Not eligible',vx:'Institutions are generally ineligible',t:'na'},fu:NA,notes:['Savings certificate profit is no longer final tax.']},
+ {id:'tbill',cat:'gov',p:'Treasury bill (91/182/364-day)',i:'Discount at auction',sec:'s.106',...GS,notes:['Section 106 covers discount, interest or profit on government securities.','Eligible for the s.78 rebate within the government-securities cap.']},
+ {id:'tbond',cat:'gov',p:'Treasury bond (BGTB, 2–20 yr)',i:'Coupon',sec:'s.106',...GS,notes:['Same s.106 treatment as a T-bill.','Eligible for the s.78 rebate within the government-securities cap.']},
+ {id:'tcg',cat:'gov',p:'T-bill / T-bond sold before maturity',i:'Capital gain',sec:'7th Sch ¶1',ind:{v:'15% or slab',vx:'15% flat if held over 5 years; added to total income at slab rates if held 5 years or less',t:'gain'},co:{v:'15%',vx:'Flat',t:'gain'},fu:{v:'15%',vx:'Flat',t:'gain'},notes:['Individuals: held 5 years or less, the gain is added to total income and taxed at the progressive personal slab rates. Held more than 5 years, it is taxed at a flat 15%.','Companies pay a flat 15% whatever the holding period.']},
+ {id:'bgis',cat:'gov',p:'Government Sukuk (BGIS)',i:'Rental / profit',sec:'s.106',...GS,notes:['Half-yearly rental. Section 2(87) puts government Sukuk inside "securities", so s.106 applies.','Counts as a government security for the s.78 rebate; an Islamic bank deposit does not.']},
+ {id:'lsukcg',cat:'gov',p:'Listed Sukuk sold before maturity',i:'Capital gain',sec:'7th Sch ¶1',ind:{v:'15%',vx:'Flat',t:'gain'},co:{v:'15%',vx:'Flat',t:'gain'},fu:{v:'15%',vx:'Flat',t:'gain'},notes:['A flat 15% on the gain for individuals, companies and approved funds.']},
+ {id:'cbond',cat:'debt',p:'Corporate bond / debenture, BSEC-approved',i:'Coupon',sec:'s.106',ind:{s:'10%',t:'cr',b:'slab'},co:{s:'10%',t:'cr',b:'corp'},fu:{s:'10%',t:'cr',b:'fund'},notes:['Confirm the approval status of any bond we place: it decides the section and what the deduction certificate says.']},
+ {id:'pdebt',cat:'debt',p:'Private / unapproved debt',i:'Interest',sec:'s.104',ind:{s:'10%',t:'cr',b:'slab'},co:{s:'10%',t:'cr',b:'corp'},fu:{s:'10%'},notes:['Private placements, intercompany loans and corporate deposits: 10% on interest paid to anyone other than a bank or finance company.']},
+ {id:'zcb',cat:'debt',p:'Zero-coupon bond, approved issuer',i:'Accretion',sec:'6th Sch',ind:{v:'Exempt',vx:'Issuer approved by Bangladesh Bank or BSEC',t:'ex'},co:{v:'Not exempt',vx:'Banks, insurers and financial institutions are excluded'},fu:{v:'Not specified',t:'na'},notes:['The FY2026-27 budget proposed scrapping the exemption; the government reversed that, so it stands for individual investors.']},
+ {id:'ldiv',cat:'eq',p:'Listed share',i:'Cash dividend',sec:'s.117',ind:{s:'15%',sx:'From the first taka',t:'fin',b:'fin'},co:{s:'20%',t:'fin',b:'fin'},fu:{s:'20%',t:'cr',b:'fund'},notes:['Flat and final: 15% for individuals, 20% for companies. No slab top-up and no refund.','The Tk 50,000 tax-free dividend exemption no longer applies.','Non-residents (s.119): 20% for companies, funds and trusts, 25% for others.']},
+ {id:'lcg',cat:'eq',p:'Listed share',i:'Capital gain',sec:'7th Sch ¶1',ind:{v:'15%',pre:'Above Tk 50 lakh a year',vx:'The first Tk 50 lakh of gains each year is exempt',t:'gain'},co:{v:'15%',vx:'From the first taka',t:'gain'},fu:{v:'15%',vx:'From the first taka',t:'gain'},notes:['Capital losses offset capital gains only, not interest, dividend or business income.']},
+ {id:'scg',cat:'eq',p:'Listed share held by sponsor or director',i:'Capital gain',sec:'7th Sch ¶1',ind:{v:'15%',vx:'On the whole gain: no Tk 50 lakh shelter',t:'gain'},co:{v:'15%',t:'gain'},fu:NA,notes:['The Tk 50 lakh exemption does not apply to sponsors or directors.']},
+ {id:'ucg',cat:'eq',p:'Unlisted share',i:'Capital gain',sec:'s.57, 7th Sch ¶1',ind:{v:'15% or slab',vx:'15% if held over 5 years; slab rates if 5 years or less',t:'gain'},co:{v:'15%',t:'gain'},fu:{v:'15%',t:'gain'},notes:['Five years or less: up to 30% for a top-band individual, double the listed rate.','Tax is collected at registration, on fair value from a pre-transfer valuation report.']},
+ {id:'mfdiv',cat:'mf',p:'Mutual fund / unit fund',i:'Cash dividend',sec:'s.117',ind:{s:'15%',t:'fin',b:'fin'},co:{s:'20%',t:'fin',b:'fin'},fu:{s:'20%',t:'cr',b:'fund'},notes:['A cash distribution is a dividend under s.117: flat and final, 15% for individuals and 20% for companies.']},
+ {id:'mfcg',cat:'mf',p:'Mutual fund units',i:'Capital gain',sec:'7th Sch ¶1',ind:{v:'15%',pre:'Above Tk 50 lakh a year',vx:'Follows the listed-share rule: first Tk 50 lakh exempt',t:'gain'},co:{v:'15%',t:'gain'},fu:{v:'15%',t:'gain'},notes:['For an individual, a fund that accumulates and is sold beats a fund that distributes on tax.','For an approved fund both routes land at 15%.']},
+ {id:'pfinc',cat:'pf',p:'Approved PF / GF',i:"The fund's own investment income",sec:'SRO 333/2023',ind:NA,co:NA,fu:{v:'15%',vx:'30% if the banking-channel condition is breached',t:'rate'},notes:['15% since 6 December 2023, down from 27.5%.','All expenses and investments above Tk 36 lakh a year must go through bank transfer, or the rate doubles.',"Fund capital gains are 15%. Government employees' PF stays tax-free."]},
+ {id:'rpf',cat:'pf',p:'Recognised PF',i:'Balance paid to the member',sec:'6th Sch Pt 1',ind:{v:'Exempt',vx:"After five years' continuous service",t:'ex'},co:NA,fu:NA,notes:["Also exempt if service ended earlier through ill health, business contraction or another cause beyond the employee's control.","Unrecognised PF: the balance less the employee's own contribution is taxable as salary."]},
+ {id:'grat',cat:'pf',p:'Approved gratuity fund',i:'Gratuity paid to the employee',sec:'6th Sch Pt 1',ind:{v:'Exempt',vx:'Up to Tk 2.5 crore',t:'ex'},co:NA,fu:NA,notes:['Approved PF receipts and government pension receipts are also exempt up to Tk 2.5 crore.']}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={sel:'ind',cat:'all',q:'',open:new Set()};
+const chev='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const cell=c=>{
+  if(c.s&&c.t==='fin')return `<b>${c.s}</b> <span class="fin">flat, final</span>${c.sx?`<span class="m">${c.sx}</span>`:''}<span class="m">Deducted at source; settles the tax</span>`;
+  if(c.s)return `<b>${c.s}</b> at source${c.sx?`<span class="m">${c.sx}</span>`:''}${c.t==='cr'?`<span class="m">creditable → ${BEAR[c.b]}</span>`:''}`;
+  return `<b>${c.v}</b>${c.pre?`<span class="m">${c.pre}</span>`:''}${c.vx?`<span class="m">${c.vx}</span>`:''}`;
+};
+const td=(c,k)=>`<td class="c-${k}${c.t==='na'?' na':''}">${cell(c)}</td>`;
+const hlg=()=>{$('#hlg').innerHTML='Highlight'+H.map(x=>`<button type="button" data-sel="${x.k}" aria-pressed="${st.sel===x.k}">${x.l}</button>`).join('')};
+const cats=()=>{$('#cats').innerHTML=[['all','All'],...Object.entries(CAT)].map(([k,l])=>`<button type="button" data-cat="${k}" aria-pressed="${st.cat===k}">${l}</button>`).join('')};
+const table=()=>{
+  const q=st.q.trim().toLowerCase();
+  const list=D.filter(r=>(st.cat==='all'||r.cat===st.cat)&&(!q||[r.p,r.i,r.sec,CAT[r.cat],...(r.notes||[])].join(' ').toLowerCase().includes(q)));
+  const head=`<colgroup><col style="width:25%"><col style="width:22%"><col style="width:20%"><col style="width:20%"><col style="width:13%"></colgroup><thead><tr><th>Instrument</th><th class="c-ind h" data-sel="ind">Individual</th><th class="c-co h" data-sel="co">Company</th><th class="c-fu h" data-sel="fu">Approved PF / GF</th><th>Section</th></tr></thead>`;
+  const body=list.length?Object.keys(CAT).filter(k=>list.some(r=>r.cat===k)).map(k=>`<tr class="g"><td colspan="5" data-l="">${CAT[k]}</td></tr>`+list.filter(r=>r.cat===k).map(r=>{const op=st.open.has(r.id);return `<tr>
+    <td class="first" data-l=""><button type="button" class="rowbtn" data-row="${r.id}" aria-expanded="${op}">${chev}<span><span class="pn">${r.p}</span><span class="in">${r.i}</span></span></button></td>
+    ${td(r.ind,'ind')}${td(r.co,'co')}${td(r.fu,'fu')}<td class="sec">${r.sec}</td></tr>`
+    +(op&&r.notes?`<tr class="det"><td colspan="5" data-l=""><ul>${r.notes.map(n=>`<li>${n}</li>`).join('')}</ul></td></tr>`:'')}).join('')).join('')
+    :`<tr><td colspan="5" class="empty" data-l="">Nothing matches "${esc(st.q)}". Try "dividend", "bond" or "s.106".</td></tr>`;
+  $('#tbl').innerHTML=head+`<tbody>${body}</tbody>`;
+};
+const setSel=k=>{st.sel=k;document.body.dataset.sel=k;hlg()};
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('button[data-sel],th[data-sel]');if(sb){setSel(sb.dataset.sel);return}
+  const ca=e.target.closest('[data-cat]');if(ca){st.cat=ca.dataset.cat;cats();table();return}
+  const rb=e.target.closest('[data-row]');if(rb){const id=rb.dataset.row;st.open.has(id)?st.open.delete(id):st.open.add(id);table()}
+});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;table()});
+hlg();cats();table();
+}
+</script>
+</body>
+</html>
